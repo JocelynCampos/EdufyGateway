@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: Edufy-gateway
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: Artist-Service
+              uri: http://ArtistService:7777
+              predicates:
+                - Path=/edufy/v1/artist/**
+              filters:
+                - StripPrefix=2
+
+            - id: Genre-Service
+              uri: http://GenreService:1010
+              predicates:
+                - Path=/edufy/v1/genre/**
+              filters:
+                - StripPrefix=2
+
+            - id: Rating-Service
+              uri: http://RatingService:1111
+              predicates:
+                - Path=/edfy/v1/ratings/**
+              filters:
+                - StripPrefix=2
+
+server:
+  port: 4646
