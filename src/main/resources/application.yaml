@@ -1,6 +1,9 @@
+server:
+  port: 4646
+
 spring:
   application:
-    name: Edufy-gateway
+    name: edufy-gateway
   cloud:
     gateway:
       server:
@@ -23,9 +26,19 @@ spring:
             - id: Rating-Service
               uri: http://RatingService:1111
               predicates:
-                - Path=/edfy/v1/ratings/**
+                - Path=/edufy/v1/ratings/**
               filters:
                 - StripPrefix=2
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/Edufy_Realm
+          jwk-set-uri: http://localhost:8080/realms/Edufy_Realm/protocol/openid-connect/certs
 
-server:
-  port: 4646
+  jwt:
+    auth:
+      converter:
+        resource-id:
+          name: Edufy_Client
+        principal-attribute: preffered_username
