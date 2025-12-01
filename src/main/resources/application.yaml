@@ -4,41 +4,41 @@ server:
 spring:
   application:
     name: edufy-gateway
+
   cloud:
     gateway:
       server:
         webmvc:
           routes:
             - id: Artist-Service
-              uri: http://ArtistService:7777
+              uri: http://artistservice:7777
               predicates:
                 - Path=/edufy/v1/artist/**
               filters:
-                - StripPrefix=2
+                - StripPrefix=3
 
             - id: Genre-Service
-              uri: http://GenreService:1010
+              uri: http://genreservice:1010
               predicates:
                 - Path=/edufy/v1/genre/**
               filters:
-                - StripPrefix=2
+                - StripPrefix=3
 
             - id: Rating-Service
-              uri: http://RatingService:1111
+              uri: http://ratingservice:1111
               predicates:
                 - Path=/edufy/v1/ratings/**
               filters:
-                - StripPrefix=2
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          issuer-uri: http://localhost:8080/realms/Edufy_Realm
-          jwk-set-uri: http://localhost:8080/realms/Edufy_Realm/protocol/openid-connect/certs
+                - StripPrefix=3
+ # security:
+  #  oauth2:
+   #   resourceserver:
+    #    jwt:
+     #     issuer-uri: http://localhost:8080/realms/Edufy_Realm
+      #    jwk-set-uri: http://localhost:8080/realms/Edufy_Realm/protocol/openid-connect/certs
 
-  jwt:
-    auth:
-      converter:
-        resource-id:
-          name: Edufy_Client
-        principal-attribute: preffered_username
+#jwt:
+ # auth:
+  #  converter:
+   #   resource-id: Edufy_Client
+    #  principal-attribute: preferred_username
